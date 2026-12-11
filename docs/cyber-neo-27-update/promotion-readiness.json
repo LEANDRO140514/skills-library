@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-10",
+  "status": "READY_FOR_PROMOTION",
+  "scope": "Local candidate preparation and validation only; promotion/deployment not performed",
+  "branch": "feat/cyber-neo-27-controls",
+  "validated_content_commit": "839e34e6d308db858374ee2c905f6e19c4dd103f",
+  "verified_remote_main": "edddfe934ca317a05340a6483ec38782f5590380",
+  "remote_main_verification": "git ls-remote --exit-code origin refs/heads/main; read-only verification this phase",
+  "hash_sha256": "A25B6E88E70AFCA2D068F89559FA1FCE1721700D2AA8C13B6052BD3CC5BBFEA5",
+  "scan_verdict": "review",
+  "scan_score": 45,
+  "scanner": "skillspector v2.9.6 --no-llm",
+  "critical_findings": 0,
+  "waiver": "USER APPROVED; exactly5 reviewed false positives bound by rule/file/line/Git-blob hashes",
+  "waiver_record": "docs/cyber-neo-27-update/waiver-approval.json",
+  "checks": {
+    "skill_gate": {
+      "exit_code": 0,
+      "score": 45,
+      "critical": 0,
+      "result": "review with approved waiver"
+    },
+    "index_check": {
+      "command": "scripts/index-check.sh seguridad/mias/cyber-neo",
+      "exit_code": 0,
+      "checked_skills": 1
+    },
+    "index_lint": {
+      "exit_code": 0,
+      "bom_count": 1,
+      "tabs": 0,
+      "rows": 106,
+      "columns": 18
+    },
+    "resolver": {
+      "exit_code": 0,
+      "status": "review",
+      "waiver_present": true
+    },
+    "exception_tests": {
+      "passed": 9,
+      "failed": 0
+    },
+    "skill_tests": {
+      "passed": 12,
+      "failed": 0,
+      "skipped": 3
+    },
+    "skill_format": {
+      "exit_code": 0
+    },
+    "approved_scope": {
+      "exact_hashes_verified": 11,
+      "new_exclusions": 0
+    }
+  },
+  "limitations": [
+    "3 symlink tests skipped: Windows permission restriction",
+    "Hosted GitHub CI not run: no push/PR authorized",
+    "Runtime installation/permission enforcement not tested; no deployment authorized"
+  ],
+  "canonical_checkout": "C:/skills-library unchanged; only isolated branch updated",
+  "promotion": "NOT PERFORMED",
+  "push_pr_merge": "NOT PERFORMED",
+  "deployment": "NOT PERFORMED"
+}

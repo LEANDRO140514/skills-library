@@ -43,12 +43,21 @@ for SKILL in "$@"; do
   echo ""
   echo "=== Scanning: ${SKILL}"
 
+  SCAN_TARGET="${SKILL}"
+  if [[ "${SKILL}" == "seguridad/mias/cyber-neo" ]]; then
+    # Same approved, hash-bound preparation as CI. A mismatch is fatal.
+    SCAN_TARGET=$(python3 scripts/prepare-skill-scan.py "${SKILL}" \
+      --output-root reports/scan-inputs \
+      --receipt "reports/scope-${SAFE}.json")
+    echo "    approved exclusions: 11 exact files; hashes verified"
+  fi
+
   # SkillSpector exits non-zero when findings are present — capture RC separately.
   set +e
-  skillspector scan --no-llm --format json  "${SKILL}" > "${JSON_OUT}" 2>&1
+  skillspector scan --no-llm --format json  "${SCAN_TARGET}" > "${JSON_OUT}" 2>&1
   set -e
 
-  skillspector scan --no-llm --format sarif "${SKILL}" > "${SARIF_OUT}" 2>/dev/null || true
+  skillspector scan --no-llm --format sarif "${SCAN_TARGET}" > "${SARIF_OUT}" 2>/dev/null || true
 
   if [ ! -s "${JSON_OUT}" ]; then
     echo >&2 "    ERROR: no JSON output produced — SkillSpector may have crashed"

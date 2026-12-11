@@ -6,7 +6,7 @@ Outputs JSON array of findings for integration with the main agent.
 
 Usage:
     python3 scan_secrets.py <target_dir>
-    python3 scan_secrets.py --staged-only          # Scan git staged files only
+    --staged-only is disabled: current-tree evidence cannot attest index contents.
     python3 scan_secrets.py <target_dir> --json     # JSON output (default)
     python3 scan_secrets.py <target_dir> --summary  # Summary output
 """
@@ -14,7 +14,6 @@ Usage:
 import json
 import os
 import re
-import subprocess
 import sys
 from pathlib import Path
 
@@ -99,8 +98,8 @@ PATTERNS = [
     # Stripe
     ("Stripe Live Secret Key", r"sk_live_[0-9a-zA-Z]{24,}", "critical",
      "Stripe live secret key — can charge real money"),
-    ("Stripe Live Publishable Key", r"pk_live_[0-9a-zA-Z]{24,}", "medium",
-     "Stripe live publishable key (limited risk but should not be in source)"),
+    ("Stripe Test Secret Key", r"sk_test_[0-9a-zA-Z]{24,}", "high",
+     "Stripe test secret key — private even in sandbox"),
     ("Stripe Restricted Key", r"rk_live_[0-9a-zA-Z]{24,}", "critical",
      "Stripe restricted API key"),
 
@@ -215,35 +214,12 @@ PATTERNS = [
      "API key in environment variable file"),
 ]
 
-# Patterns that indicate a file is a test/example/doc (lower severity)
+# Test/example paths are context only; a credential there remains sensitive.
 TEST_INDICATORS = {
     "test", "tests", "spec", "specs", "mock", "mocks",
     "fake", "fakes", "fixture", "fixtures", "example", "examples",
     "sample", "samples", "demo", "demos", "dummy", "stub", "stubs", "seed",
 }
-
-# ─── Allowlist patterns (common false positives) ────────────────────────────
-
-ALLOWLIST_REGEXES = [
-    # Placeholder values like "your_api_key", "test-secret", "dummy_token"
-    re.compile(r"['\"](?:your|example|fake|dummy|placeholder|xxx|TODO)[_-]", re.IGNORECASE),
-    re.compile(r"sk_test_"),   # Stripe test keys are safe
-    re.compile(r"pk_test_"),   # Stripe test publishable keys are safe
-    # Password fields with common placeholder values (exact match, not prefix)
-    re.compile(r"(?i)password\s*[=:]\s*['\"](?:password|changeme|secret|admin|test|example)['\"]"),
-]
-
-ALLOWLIST_WORDS = [
-    "placeholder", "your_", "your-", "xxx", "todo",
-    "changeme", "test_key", "replace_me", "insert_", "<your", "${", "{{",
-]
-
-# Regex pattern to detect placeholder-style values (not real secrets)
-PLACEHOLDER_RE = re.compile(
-    r"(?:example|fake|dummy|sample)[-_](?:key|secret|token|password|api)",
-    re.IGNORECASE
-)
-
 
 def is_allowlisted(line: str, matched_text: str = "") -> bool:
     """Check if a match is a false positive.
@@ -252,22 +228,19 @@ def is_allowlisted(line: str, matched_text: str = "") -> bool:
         line: The full line of code
         matched_text: The specific text that matched the secret pattern
     """
-    lower = line.lower()
-
-    # Check general allowlist words against the full line
-    if any(w in lower for w in ALLOWLIST_WORDS):
-        return True
-
-    # Check regex allowlist patterns (sk_test_, pk_test_, etc.)
-    if any(rx.search(line) for rx in ALLOWLIST_REGEXES):
-        return True
-
-    # Check for placeholder-style values like "example_secret_key" or "fake-api-key"
-    # but NOT hostnames like "example.com" in connection strings
-    if PLACEHOLDER_RE.search(line):
-        return True
-
-    return False
+    # Evaluate only the detected value, never comments or another key on the line.
+    # Broad line-level allowlists previously hid real credentials next to TODO.
+    candidate = matched_text.strip()
+    assignment = re.search(r"[=:]\s*['\"]?([^'\"\s]+)", candidate)
+    if assignment:
+        candidate = assignment.group(1)
+    if re.fullmatch(r"pk_(?:live|test)_[A-Za-z0-9]{24,}", candidate):
+        return True  # Intentionally public Stripe keys; permissions need separate review.
+    return bool(re.fullmatch(
+        r"(?:your[_-][A-Za-z0-9_-]+|(?:example|fake|dummy|sample|placeholder)[_-]"
+        r"(?:key|secret|token|password|api)(?:[_-][A-Za-z0-9_-]+)?|"
+        r"x{3,}|changeme|replace_me|insert_here)", candidate, re.IGNORECASE
+    ))
 
 
 def is_test_file(filepath: str, target_root: str = "") -> bool:
@@ -297,6 +270,10 @@ def should_skip_file(filepath: Path) -> bool:
     """Determine if a file should be skipped."""
     name = filepath.name
     suffix = filepath.suffix.lower()
+
+    # Do not follow a file link outside the user-authorized project.
+    if filepath.is_symlink():
+        return True
 
     if name in SKIP_FILES:
         return True
@@ -338,18 +315,11 @@ def scan_file(filepath: Path, compiled_patterns: list, target_root: str = "") ->
                         if is_allowlisted(line, match.group(0)):
                             continue
 
-                        # Reduce severity for test files
+                        # Test directories do not reduce a credential's capability.
                         actual_severity = severity
-                        if is_test_file(str(filepath), target_root):
-                            if severity == "critical":
-                                actual_severity = "medium"
-                            elif severity == "high":
-                                actual_severity = "low"
 
-                        # Redact the sensitive part
-                        redacted = line.strip()
-                        if len(redacted) > 200:
-                            redacted = redacted[:200] + "..."
+                        # Redact the entire line: adjacent values may be secrets too.
+                        redacted = "[REDACTED: potential credential; inspect locally]"
 
                         findings.append({
                             "type": name,
@@ -362,7 +332,10 @@ def scan_file(filepath: Path, compiled_patterns: list, target_root: str = "") ->
                         break  # One finding per line to avoid duplicates
 
     except (OSError, UnicodeDecodeError):
-        pass
+        findings.append({"type": "Unverified file read", "severity": "info",
+                         "status": "NOT VERIFIED", "file": str(filepath), "line": 0,
+                         "description": "File could not be inspected; no clean result is established",
+                         "evidence": "Read failed; file contents and exception text omitted"})
 
     return findings
 
@@ -371,6 +344,12 @@ def check_gitignore(target_dir: Path) -> list:
     """Check if sensitive files are properly gitignored."""
     findings = []
     gitignore_path = target_dir / ".gitignore"
+
+    if gitignore_path.is_symlink() or not gitignore_path.resolve().is_relative_to(target_dir.resolve()):
+        return [{"type": "Unverified linked configuration", "severity": "info",
+                 "file": str(gitignore_path), "line": 0,
+                 "description": "Ignore rules were not inspected: linked configuration is outside audit scope",
+                 "evidence": "Linked configuration skipped"}]
 
     sensitive_patterns = [".env", ".env.local", ".env.production",
                           "*.pem", "*.key", "*.p12", "*.pfx",
@@ -405,23 +384,12 @@ def check_gitignore(target_dir: Path) -> list:
                         "evidence": "Missing .env in .gitignore",
                     })
     except OSError:
-        pass
+        findings.append({"type": "Unverified ignore rules", "severity": "info",
+                         "status": "NOT VERIFIED", "file": str(gitignore_path), "line": 0,
+                         "description": "Ignore configuration could not be read",
+                         "evidence": "Read failed; contents omitted"})
 
     return findings
-
-
-def get_staged_files() -> list:
-    """Get list of staged files from git."""
-    try:
-        result = subprocess.run(
-            ["git", "diff", "--cached", "--name-only", "--diff-filter=ACM"],
-            capture_output=True, text=True, timeout=10
-        )
-        if result.returncode == 0:
-            return [f for f in result.stdout.strip().split("\n") if f]
-    except (subprocess.TimeoutExpired, FileNotFoundError):
-        pass
-    return []
 
 
 def scan_directory(target_dir: Path) -> list:
@@ -434,13 +402,16 @@ def scan_directory(target_dir: Path) -> list:
     skipped_count = 0
 
     for root, dirs, files in os.walk(target_dir):
-        # Skip hidden and known dirs
-        dirs[:] = [d for d in dirs if d not in SKIP_DIRS and not d.startswith(".")]
+        # Include hidden configuration, exclude generated/VCS and linked directories.
+        dirs[:] = [d for d in dirs if d not in SKIP_DIRS
+                   and not (Path(root) / d).is_symlink()
+                   and (Path(root) / d).resolve().is_relative_to(target_dir.resolve())]
 
         for filename in files:
             filepath = Path(root) / filename
 
-            if should_skip_file(filepath):
+            if (should_skip_file(filepath)
+                    or not filepath.resolve().is_relative_to(target_dir.resolve())):
                 skipped_count += 1
                 continue
 
@@ -451,22 +422,6 @@ def scan_directory(target_dir: Path) -> list:
     findings.extend(check_gitignore(target_dir))
 
     return findings, file_count, skipped_count
-
-
-def scan_staged() -> list:
-    """Scan only git staged files."""
-    compiled = [(name, re.compile(pattern), severity, desc)
-                for name, pattern, severity, desc in PATTERNS]
-
-    staged_files = get_staged_files()
-    findings = []
-
-    for filepath_str in staged_files:
-        filepath = Path(filepath_str)
-        if filepath.exists() and not should_skip_file(filepath):
-            findings.extend(scan_file(filepath, compiled))
-
-    return findings, len(staged_files), 0
 
 
 def main():
@@ -491,17 +446,10 @@ def main():
             target_dir = arg
 
     if staged_only:
-        findings, file_count, skipped_count = scan_staged()
-        if findings:
-            # For pre-commit hook: exit 2 to block
-            if output_mode == "json":
-                print(json.dumps(findings, indent=2))
-            else:
-                print(f"BLOCKED: Found {len(findings)} potential secret(s) in staged files:")
-                for f in findings:
-                    print(f"  {f['severity'].upper()}: {f['type']} in {f['file']}:{f['line']}")
-            sys.exit(2)
-        sys.exit(0)
+        # Legacy mode read working-tree files, not index blobs, and hid Git errors.
+        print(json.dumps({"error": "Staged-index scanning is unsupported; no staged files verified",
+                          "status": "NOT VERIFIED"}))
+        sys.exit(2)
 
     if not target_dir:
         print(json.dumps({"error": "No target directory specified"}))

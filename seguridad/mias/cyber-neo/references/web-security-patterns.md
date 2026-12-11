@@ -516,7 +516,14 @@ app.post('/fetch-avatar', async (req, res) => {
 });
 ```
 
-#### Secure (Express)
+#### Partial SSRF mitigation (Express; not production safe)
+
+This legacy example only validates the initial URL. Fetch can follow a redirect
+to another destination, and host allowlisting alone does not constrain resolved
+addresses or later DNS changes. Do not copy it as a complete defense. Use
+controlled egress and a reviewed HTTP client strategy that disables redirects
+or validates every hop and binds approved address resolution to the connection.
+Test IPv4/IPv6, redirect and DNS-change behavior with isolated fixtures.
 
 ```javascript
 const { URL } = require('url');
@@ -562,7 +569,12 @@ def fetch_url():
     return response.text
 ```
 
-#### Secure (Python/Flask)
+#### Partial SSRF mitigation (Python/Flask; not production safe)
+
+The separate DNS check below does not bind the validated address to the later
+connection; requests may resolve again and follow redirects. It is an incomplete
+illustration, not a production implementation. Apply the same egress, per-hop,
+address-binding and isolated-test requirements as the Express example above.
 
 ```python
 from urllib.parse import urlparse

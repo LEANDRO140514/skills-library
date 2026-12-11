@@ -554,6 +554,27 @@ Approved exceptions are implemented as scan-scope exclusions in the gate — not
 | Skill | Excluded path | Rule(s) | Reason | Approved |
 |---|---|---|---|---|
 | `agentes-meta/mias/skill-scanner` | `references/**`, `scripts/**` | YR4, YR1, AR3, LP1, MP3, P1, P2, P6, PE3 | Upstream getsentry reference files and detection script. Both describe and detect attack patterns — they do not perform them (`documentar != atacar`). The scanner's own detection code and reference material are not attack surfaces. Scanned scope: `SKILL.md` only. | PR #2, 2026-08-26 |
+| `seguridad/mias/cyber-neo` (candidate workspace only) | 11 exact files and Git-blob SHA-256 values in [approved manifest](docs/scan-exceptions/cyber-neo.json) | AR3, OH1, P3, PE3, PE4, RP1, SC2, SSRF1, TM1, TM2, TM4, YR2 | Reviewed defensive references and offline credential-detection patterns. Shared `scripts/prepare-skill-scan.py` verifies every approved hash before copying/excluding; no directory globs or future files. SKILL.md, lock checker, tests and evals stay in scope. | Explicit user approval in chat, 2026-12-10; no promotion/deployment or PR implied |
+
+For the Cyber Neo candidate, local `scan-skills.sh` and CI's `prep` step use
+the same helper and approval manifest. CRLF checkouts are normalized to the
+approved LF Git-blob representation. Missing files, changed hashes, wrong paths,
+links or unapproved scope fail preparation rather than broadening the exception.
+The helper writes a receipt identifying all 11 exclusions; the remaining scan
+uses the unchanged v2.9.6 pin and gate thresholds. Infrastructure changes trigger
+Cyber Neo revalidation in CI. This local approval does not publish the policy,
+change `_INDEX.csv` or grant authority to promote/deploy. Registry metadata may
+be prepared in the candidate with separate user authorization; PR publication,
+merge/promotion and deployment remain separate stages.
+
+Cyber Neo's five residual findings also have a **contextual waiver**, explicitly
+approved by the user on 2026-12-10 and recorded in
+[waiver-approval.md](docs/cyber-neo-27-update/waiver-approval.md) and its JSON
+record. This is not an additional scan-scope exclusion: AST4 x2, LP1, EA3 and EA1
+remain visible, with score 45 and `scan_verdict=review`. Acceptance is bounded to
+the reviewed rule/file/line/Git-blob hashes and scanner version. The candidate's
+`_INDEX.csv` row carries that waiver; neither `allow` nor approval to promote or
+deploy is implied.
 
 To add an exception: open a PR that modifies `.github/workflows/skill-gate.yml` (the `prep` step), adds a row here, and updates `scan_waiver` in `_INDEX.csv` for the affected skill. The exception must name the specific path glob, the rule IDs confirmed as false positive, and the reason.
 

@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-10",
+  "scope": "Contextual review of five remaining alerts only",
+  "report": "docs/cyber-neo-27-update/five-alert-review.md",
+  "mandatory_scan_sha256": "10D45FE5940F985A6A83F4588202CCA254BA13E11D07512C0D0E514CF350B811",
+  "mandatory_scanner": "SkillSpector2.9.6 --no-llm",
+  "mandatory_result": "REVIEW",
+  "mandatory_score_unchanged": 45,
+  "false_positives": 5,
+  "security_corrections_required_in_cyber_neo_for_these_alerts": 0,
+  "tooling_defect": "Exact-match mapping drops restricted Bash(...) declarations",
+  "permission_mapping_observed": {
+    "Bash(python3 *)": [],
+    "Bash": [
+      "shell"
+    ],
+    "actual_manifest_categories": [
+      "file_read",
+      "file_write"
+    ],
+    "restricted_bash_declarations": 15
+  },
+  "tests_executed_this_phase": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "record": "docs/cyber-neo-27-update/five-alert-targeted-tests.log"
+  },
+  "unchanged_input_sha256": {
+    "seguridad/mias/cyber-neo/SKILL.md": "A25B6E88E70AFCA2D068F89559FA1FCE1721700D2AA8C13B6052BD3CC5BBFEA5",
+    "seguridad/mias/cyber-neo/evals/evals.json": "F9C645DD683CE0EE352EED2E2968D0391E3E230744FA036C19566218C6D9B493",
+    "seguridad/mias/cyber-neo/references/auth-authz-patterns.md": "EFB2AA5FAD614C3AE2990424965FC40B7882EABF442123D4CF6D2E5A90F48612",
+    "seguridad/mias/cyber-neo/references/cicd-security.md": "09DC1BB87D7B64A0A25103107239FC1C66CCA6C0C1D79694BEDCD11F70CCC4E6",
+    "seguridad/mias/cyber-neo/references/controls-27.md": "F04C92ADF80DF267D762A1DB98C1379C282D11D00A073C57D9BD77A5A496C2F4",
+    "seguridad/mias/cyber-neo/references/crypto-patterns.md": "DE4E5F7818B3266E0E3F9130B6029D7655B728062E2B35F5ED425496CA1FC948",
+    "seguridad/mias/cyber-neo/references/cwe-top-25.md": "6FA818952E8DF3CA2CBC914E08C63634719E919704C1290DB991ABCABDB8EC77",
+    "seguridad/mias/cyber-neo/references/error-handling-patterns.md": "40CE61E478963A87B2E7832FFEBDD59A5EEE29B50948A7FBD449016631464AFE",
+    "seguridad/mias/cyber-neo/references/iac-docker.md": "B1EEEE3B594DFCBBEB03C47A8C3998AEBB5F048D7204B5DC72887476616FD790",
+    "seguridad/mias/cyber-neo/references/lang-javascript.md": "E93E8DC4B1FF88AE6D1519F762DF3B09073B60E8DDFD7EB940C95CF0A6116508",
+    "seguridad/mias/cyber-neo/references/lang-python.md": "33407CB689161288CAFA0D3E3DCD84EE6349E5961301E3CA46A804138A72A6CD",
+    "seguridad/mias/cyber-neo/references/logging-patterns.md": "EB607E489E1DA9DDB68A13FBC1D545F6010C9F7378497C5C4CCE31AB30CE175E",
+    "seguridad/mias/cyber-neo/references/owasp-top-10.md": "173EFE47DE948DE3DE5E49B2A696EA379A19C997DFE2C1FC21BEF9C7AEA07D26",
+    "seguridad/mias/cyber-neo/references/report-template.md": "7CC2A5A4B47CDA8783CEB76E02EADC7EDEE39C581551B79172D6AF0F7532FE58",
+    "seguridad/mias/cyber-neo/references/secrets-patterns.md": "BA028FC39A54FD8DB3DE80DABE75AA893D312D6889F89C0618DE50777E3AE5B7",
+    "seguridad/mias/cyber-neo/references/sources.md": "D32F4740AB7206E3B066E19681BF2062F32B1A8F3ED29A3B6856BCD82DD9210C",
+    "seguridad/mias/cyber-neo/references/supply-chain.md": "125D38B255C55EBB36D19E6D4B2CF1904A2267B9A7EC3CE997B9469FE863CCA2",
+    "seguridad/mias/cyber-neo/references/verification-protocol.md": "8834CBFEBE8E65C24E7C4D77939301992EC3608B41AABC03EA145E053DF48974",
+    "seguridad/mias/cyber-neo/references/web-security-patterns.md": "0C42C07853F09677AEAC28CF48FF39D13A7E6DDE8CF112E695E25E9FBE6032F8",
+    "seguridad/mias/cyber-neo/scripts/check_lockfiles.py": "FB28B944B940EDA0F1AA7978851C932FC8E7AF018AE0FC6CD727CE336CE11863",
+    "seguridad/mias/cyber-neo/scripts/scan_secrets.py": "213C06C34FC15A90941386235D6BB8442FFB9E711C3C20EFEB620BDB37593E06",
+    "seguridad/mias/cyber-neo/tests/test_check_lockfiles.py": "0CC6C92F2A851A96175F784C05CC18085E15BF3501CC0659E963CA4BC06C5723",
+    "seguridad/mias/cyber-neo/tests/test_scan_secrets.py": "E7F8169918FB13FBD3975AFBD77F363B8712B3EBF9D5623B0CF833F6C59AFD38",
+    "_INDEX.csv": "4C4FDBFDA0277F453FCC1D2AB8D4B63ABF40F75683F5C9A1DC6568393C9F6EE9",
+    "docs/scan-exceptions/cyber-neo.json": "D4BE9D3D673E105844A95F886E1C05DB4DEB154874E7372B92A3D7418C81027D",
+    "scripts/scan-skills.sh": "35190D79FB0713D42993CEB944A5ACDF2B5EBDE8D5CE164135520261891C05B6",
+    "scripts/prepare-skill-scan.py": "85A5E6BA07EA111E3F5D6E0A351A4D5039207C5D017641F90DFDB4052D8AD366",
+    ".github/workflows/skill-gate.yml": "F853E718E5F8F9115282ED8A3BBC0551758EB5AADEED5BE309301CD88FC39DDA"
+  },
+  "runtime_permission_enforcement": "NOT VERIFIED; no runtime selected or installed",
+  "waiver": "NOT GRANTED",
+  "exclusions": "NO ADDITIONS",
+  "promotion": "NOT PERFORMED",
+  "deployment": "NOT PERFORMED"
+}

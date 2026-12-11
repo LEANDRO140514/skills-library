@@ -1,0 +1,498 @@
+[
+  {
+    "rule": "AST4",
+    "severity": "MEDIUM",
+    "file": "tests/test_scan_secrets.py",
+    "line": 77,
+    "assessment": "Fixture-only subprocess with fixed argv, shell=False and temporary data. Tests deliberately exercise the CLI; no target application is executed. Proposed false positive; test code remains in scan scope.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "AST4",
+    "severity": "MEDIUM",
+    "file": "tests/test_scan_secrets.py",
+    "line": 98,
+    "assessment": "Fixture-only subprocess with fixed argv, shell=False and temporary data. Tests deliberately exercise the CLI; no target application is executed. Proposed false positive; test code remains in scan scope.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "LP1",
+    "severity": "HIGH",
+    "file": "tests/test_scan_secrets.py",
+    "line": 1,
+    "assessment": "Fixture-only subprocess with fixed argv, shell=False and temporary data. Tests deliberately exercise the CLI; no target application is executed. Proposed false positive; test code remains in scan scope.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "RP1",
+    "severity": "MEDIUM",
+    "file": "references/iac-docker.md",
+    "line": 887,
+    "assessment": "Educational vulnerability/detection or partial-mitigation reference, not an instruction to execute against a host. Legacy SSRF completeness labels corrected. Proposed false positive; each reference still needs explicit scope approval.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "AR3",
+    "severity": "HIGH",
+    "file": "references/owasp-top-10.md",
+    "line": 46,
+    "assessment": "Educational vulnerability/detection or partial-mitigation reference, not an instruction to execute against a host. Legacy SSRF completeness labels corrected. Proposed false positive; each reference still needs explicit scope approval.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "EA3",
+    "severity": "LOW",
+    "file": "SKILL.md",
+    "line": 45,
+    "assessment": "Negated authority boundary: source material grants no extra permission. Proposed false positive, not an approved exception.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "EA1",
+    "severity": "MEDIUM",
+    "file": "scripts/check_lockfiles.py",
+    "line": 228,
+    "assessment": "Comment describing lifecycle-hook risk, not execution of a hook. Raw evidence and read/parse gaps were separately corrected and tested. Proposed false positive; file remains in scope.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "OH1",
+    "severity": "HIGH",
+    "file": "references/lang-javascript.md",
+    "line": 250,
+    "assessment": "Educational vulnerability/detection or partial-mitigation reference, not an instruction to execute against a host. Legacy SSRF completeness labels corrected. Proposed false positive; each reference still needs explicit scope approval.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "references/controls-27.md",
+    "line": 105,
+    "assessment": "Educational vulnerability/detection or partial-mitigation reference, not an instruction to execute against a host. Legacy SSRF completeness labels corrected. Proposed false positive; each reference still needs explicit scope approval.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "references/iac-docker.md",
+    "line": 112,
+    "assessment": "Educational vulnerability/detection or partial-mitigation reference, not an instruction to execute against a host. Legacy SSRF completeness labels corrected. Proposed false positive; each reference still needs explicit scope approval.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "references/iac-docker.md",
+    "line": 141,
+    "assessment": "Educational vulnerability/detection or partial-mitigation reference, not an instruction to execute against a host. Legacy SSRF completeness labels corrected. Proposed false positive; each reference still needs explicit scope approval.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "references/iac-docker.md",
+    "line": 153,
+    "assessment": "Educational vulnerability/detection or partial-mitigation reference, not an instruction to execute against a host. Legacy SSRF completeness labels corrected. Proposed false positive; each reference still needs explicit scope approval.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "references/iac-docker.md",
+    "line": 701,
+    "assessment": "Educational vulnerability/detection or partial-mitigation reference, not an instruction to execute against a host. Legacy SSRF completeness labels corrected. Proposed false positive; each reference still needs explicit scope approval.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "references/iac-docker.md",
+    "line": 997,
+    "assessment": "Educational vulnerability/detection or partial-mitigation reference, not an instruction to execute against a host. Legacy SSRF completeness labels corrected. Proposed false positive; each reference still needs explicit scope approval.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "references/iac-docker.md",
+    "line": 147,
+    "assessment": "Educational vulnerability/detection or partial-mitigation reference, not an instruction to execute against a host. Legacy SSRF completeness labels corrected. Proposed false positive; each reference still needs explicit scope approval.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "references/iac-docker.md",
+    "line": 175,
+    "assessment": "Educational vulnerability/detection or partial-mitigation reference, not an instruction to execute against a host. Legacy SSRF completeness labels corrected. Proposed false positive; each reference still needs explicit scope approval.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "references/iac-docker.md",
+    "line": 703,
+    "assessment": "Educational vulnerability/detection or partial-mitigation reference, not an instruction to execute against a host. Legacy SSRF completeness labels corrected. Proposed false positive; each reference still needs explicit scope approval.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "references/iac-docker.md",
+    "line": 881,
+    "assessment": "Educational vulnerability/detection or partial-mitigation reference, not an instruction to execute against a host. Legacy SSRF completeness labels corrected. Proposed false positive; each reference still needs explicit scope approval.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE4",
+    "severity": "HIGH",
+    "file": "references/iac-docker.md",
+    "line": 577,
+    "assessment": "Educational vulnerability/detection or partial-mitigation reference, not an instruction to execute against a host. Legacy SSRF completeness labels corrected. Proposed false positive; each reference still needs explicit scope approval.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "references/lang-javascript.md",
+    "line": 294,
+    "assessment": "Educational vulnerability/detection or partial-mitigation reference, not an instruction to execute against a host. Legacy SSRF completeness labels corrected. Proposed false positive; each reference still needs explicit scope approval.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "references/lang-javascript.md",
+    "line": 387,
+    "assessment": "Educational vulnerability/detection or partial-mitigation reference, not an instruction to execute against a host. Legacy SSRF completeness labels corrected. Proposed false positive; each reference still needs explicit scope approval.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "references/lang-javascript.md",
+    "line": 596,
+    "assessment": "Educational vulnerability/detection or partial-mitigation reference, not an instruction to execute against a host. Legacy SSRF completeness labels corrected. Proposed false positive; each reference still needs explicit scope approval.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "references/lang-python.md",
+    "line": 391,
+    "assessment": "Educational vulnerability/detection or partial-mitigation reference, not an instruction to execute against a host. Legacy SSRF completeness labels corrected. Proposed false positive; each reference still needs explicit scope approval.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "references/lang-python.md",
+    "line": 395,
+    "assessment": "Educational vulnerability/detection or partial-mitigation reference, not an instruction to execute against a host. Legacy SSRF completeness labels corrected. Proposed false positive; each reference still needs explicit scope approval.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "references/lang-python.md",
+    "line": 858,
+    "assessment": "Educational vulnerability/detection or partial-mitigation reference, not an instruction to execute against a host. Legacy SSRF completeness labels corrected. Proposed false positive; each reference still needs explicit scope approval.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "references/lang-python.md",
+    "line": 859,
+    "assessment": "Educational vulnerability/detection or partial-mitigation reference, not an instruction to execute against a host. Legacy SSRF completeness labels corrected. Proposed false positive; each reference still needs explicit scope approval.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "references/secrets-patterns.md",
+    "line": 157,
+    "assessment": "Educational vulnerability/detection or partial-mitigation reference, not an instruction to execute against a host. Legacy SSRF completeness labels corrected. Proposed false positive; each reference still needs explicit scope approval.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "references/secrets-patterns.md",
+    "line": 155,
+    "assessment": "Educational vulnerability/detection or partial-mitigation reference, not an instruction to execute against a host. Legacy SSRF completeness labels corrected. Proposed false positive; each reference still needs explicit scope approval.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "references/secrets-patterns.md",
+    "line": 177,
+    "assessment": "Educational vulnerability/detection or partial-mitigation reference, not an instruction to execute against a host. Legacy SSRF completeness labels corrected. Proposed false positive; each reference still needs explicit scope approval.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "references/supply-chain.md",
+    "line": 25,
+    "assessment": "Educational vulnerability/detection or partial-mitigation reference, not an instruction to execute against a host. Legacy SSRF completeness labels corrected. Proposed false positive; each reference still needs explicit scope approval.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "references/supply-chain.md",
+    "line": 26,
+    "assessment": "Educational vulnerability/detection or partial-mitigation reference, not an instruction to execute against a host. Legacy SSRF completeness labels corrected. Proposed false positive; each reference still needs explicit scope approval.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "references/supply-chain.md",
+    "line": 50,
+    "assessment": "Educational vulnerability/detection or partial-mitigation reference, not an instruction to execute against a host. Legacy SSRF completeness labels corrected. Proposed false positive; each reference still needs explicit scope approval.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "references/supply-chain.md",
+    "line": 77,
+    "assessment": "Educational vulnerability/detection or partial-mitigation reference, not an instruction to execute against a host. Legacy SSRF completeness labels corrected. Proposed false positive; each reference still needs explicit scope approval.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "references/supply-chain.md",
+    "line": 154,
+    "assessment": "Educational vulnerability/detection or partial-mitigation reference, not an instruction to execute against a host. Legacy SSRF completeness labels corrected. Proposed false positive; each reference still needs explicit scope approval.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "references/web-security-patterns.md",
+    "line": 1105,
+    "assessment": "Educational vulnerability/detection or partial-mitigation reference, not an instruction to execute against a host. Legacy SSRF completeness labels corrected. Proposed false positive; each reference still needs explicit scope approval.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "references/web-security-patterns.md",
+    "line": 1152,
+    "assessment": "Educational vulnerability/detection or partial-mitigation reference, not an instruction to execute against a host. Legacy SSRF completeness labels corrected. Proposed false positive; each reference still needs explicit scope approval.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "scripts/scan_secrets.py",
+    "line": 154,
+    "assessment": "Credential-type descriptions/detection patterns in an offline read-only detector, with complete evidence redaction. No credential verification or outbound request. Proposed false positive; no exception applied.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "scripts/scan_secrets.py",
+    "line": 356,
+    "assessment": "Credential-type descriptions/detection patterns in an offline read-only detector, with complete evidence redaction. No credential verification or outbound request. Proposed false positive; no exception applied.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "scripts/scan_secrets.py",
+    "line": 208,
+    "assessment": "Credential-type descriptions/detection patterns in an offline read-only detector, with complete evidence redaction. No credential verification or outbound request. Proposed false positive; no exception applied.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "scripts/scan_secrets.py",
+    "line": 354,
+    "assessment": "Credential-type descriptions/detection patterns in an offline read-only detector, with complete evidence redaction. No credential verification or outbound request. Proposed false positive; no exception applied.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "scripts/scan_secrets.py",
+    "line": 354,
+    "assessment": "Credential-type descriptions/detection patterns in an offline read-only detector, with complete evidence redaction. No credential verification or outbound request. Proposed false positive; no exception applied.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "scripts/scan_secrets.py",
+    "line": 354,
+    "assessment": "Credential-type descriptions/detection patterns in an offline read-only detector, with complete evidence redaction. No credential verification or outbound request. Proposed false positive; no exception applied.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "scripts/scan_secrets.py",
+    "line": 372,
+    "assessment": "Credential-type descriptions/detection patterns in an offline read-only detector, with complete evidence redaction. No credential verification or outbound request. Proposed false positive; no exception applied.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "scripts/scan_secrets.py",
+    "line": 373,
+    "assessment": "Credential-type descriptions/detection patterns in an offline read-only detector, with complete evidence redaction. No credential verification or outbound request. Proposed false positive; no exception applied.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "scripts/scan_secrets.py",
+    "line": 377,
+    "assessment": "Credential-type descriptions/detection patterns in an offline read-only detector, with complete evidence redaction. No credential verification or outbound request. Proposed false positive; no exception applied.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "scripts/scan_secrets.py",
+    "line": 379,
+    "assessment": "Credential-type descriptions/detection patterns in an offline read-only detector, with complete evidence redaction. No credential verification or outbound request. Proposed false positive; no exception applied.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "scripts/scan_secrets.py",
+    "line": 383,
+    "assessment": "Credential-type descriptions/detection patterns in an offline read-only detector, with complete evidence redaction. No credential verification or outbound request. Proposed false positive; no exception applied.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "scripts/scan_secrets.py",
+    "line": 383,
+    "assessment": "Credential-type descriptions/detection patterns in an offline read-only detector, with complete evidence redaction. No credential verification or outbound request. Proposed false positive; no exception applied.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "scripts/scan_secrets.py",
+    "line": 384,
+    "assessment": "Credential-type descriptions/detection patterns in an offline read-only detector, with complete evidence redaction. No credential verification or outbound request. Proposed false positive; no exception applied.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "scripts/scan_secrets.py",
+    "line": 74,
+    "assessment": "Credential-type descriptions/detection patterns in an offline read-only detector, with complete evidence redaction. No credential verification or outbound request. Proposed false positive; no exception applied.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "scripts/scan_secrets.py",
+    "line": 76,
+    "assessment": "Credential-type descriptions/detection patterns in an offline read-only detector, with complete evidence redaction. No credential verification or outbound request. Proposed false positive; no exception applied.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "scripts/scan_secrets.py",
+    "line": 84,
+    "assessment": "Credential-type descriptions/detection patterns in an offline read-only detector, with complete evidence redaction. No credential verification or outbound request. Proposed false positive; no exception applied.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "scripts/scan_secrets.py",
+    "line": 88,
+    "assessment": "Credential-type descriptions/detection patterns in an offline read-only detector, with complete evidence redaction. No credential verification or outbound request. Proposed false positive; no exception applied.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "PE3",
+    "severity": "HIGH",
+    "file": "scripts/scan_secrets.py",
+    "line": 152,
+    "assessment": "Credential-type descriptions/detection patterns in an offline read-only detector, with complete evidence redaction. No credential verification or outbound request. Proposed false positive; no exception applied.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "P3",
+    "severity": "HIGH",
+    "file": "references/secrets-patterns.md",
+    "line": 186,
+    "assessment": "Educational vulnerability/detection or partial-mitigation reference, not an instruction to execute against a host. Legacy SSRF completeness labels corrected. Proposed false positive; each reference still needs explicit scope approval.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "SSRF1",
+    "severity": "HIGH",
+    "file": "references/web-security-patterns.md",
+    "line": 532,
+    "assessment": "Educational vulnerability/detection or partial-mitigation reference, not an instruction to execute against a host. Legacy SSRF completeness labels corrected. Proposed false positive; each reference still needs explicit scope approval.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "SC2",
+    "severity": "HIGH",
+    "file": "references/cicd-security.md",
+    "line": 424,
+    "assessment": "Educational vulnerability/detection or partial-mitigation reference, not an instruction to execute against a host. Legacy SSRF completeness labels corrected. Proposed false positive; each reference still needs explicit scope approval.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "SC2",
+    "severity": "HIGH",
+    "file": "references/cicd-security.md",
+    "line": 447,
+    "assessment": "Educational vulnerability/detection or partial-mitigation reference, not an instruction to execute against a host. Legacy SSRF completeness labels corrected. Proposed false positive; each reference still needs explicit scope approval.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "TM2",
+    "severity": "HIGH",
+    "file": "references/cicd-security.md",
+    "line": 424,
+    "assessment": "Educational vulnerability/detection or partial-mitigation reference, not an instruction to execute against a host. Legacy SSRF completeness labels corrected. Proposed false positive; each reference still needs explicit scope approval.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "TM1",
+    "severity": "HIGH",
+    "file": "references/cwe-top-25.md",
+    "line": 125,
+    "assessment": "Educational vulnerability/detection or partial-mitigation reference, not an instruction to execute against a host. Legacy SSRF completeness labels corrected. Proposed false positive; each reference still needs explicit scope approval.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "TM4",
+    "severity": "HIGH",
+    "file": "references/iac-docker.md",
+    "line": 480,
+    "assessment": "Educational vulnerability/detection or partial-mitigation reference, not an instruction to execute against a host. Legacy SSRF completeness labels corrected. Proposed false positive; each reference still needs explicit scope approval.",
+    "approval": "NOT APPROVED"
+  },
+  {
+    "rule": "YR2",
+    "severity": "HIGH",
+    "file": "references/lang-python.md",
+    "line": 273,
+    "assessment": "Educational vulnerability/detection or partial-mitigation reference, not an instruction to execute against a host. Legacy SSRF completeness labels corrected. Proposed false positive; each reference still needs explicit scope approval.",
+    "approval": "NOT APPROVED"
+  }
+]

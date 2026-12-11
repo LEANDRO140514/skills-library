@@ -1,0 +1,42 @@
+[
+  {
+    "rule": "AST4",
+    "severity": "MEDIUM",
+    "file": "tests/test_scan_secrets.py",
+    "line": 77,
+    "assessment": "Fixed-argv shell=False subprocess in a synthetic regression test; remains in scope for contextual review.",
+    "waiver": "NOT GRANTED; future review/promotion stage only"
+  },
+  {
+    "rule": "AST4",
+    "severity": "MEDIUM",
+    "file": "tests/test_scan_secrets.py",
+    "line": 98,
+    "assessment": "Fixed-argv shell=False subprocess in a synthetic regression test; remains in scope for contextual review.",
+    "waiver": "NOT GRANTED; future review/promotion stage only"
+  },
+  {
+    "rule": "LP1",
+    "severity": "HIGH",
+    "file": "tests/test_scan_secrets.py",
+    "line": 1,
+    "assessment": "Permission-model alert on fixture-test subprocess capability; not covered by approved file exceptions.",
+    "waiver": "NOT GRANTED; future review/promotion stage only"
+  },
+  {
+    "rule": "EA3",
+    "severity": "LOW",
+    "file": "SKILL.md",
+    "line": 45,
+    "assessment": "Phrase occurs in a negated boundary denying repository authority to expand scope; no exclusion applied.",
+    "waiver": "NOT GRANTED; future review/promotion stage only"
+  },
+  {
+    "rule": "EA1",
+    "severity": "MEDIUM",
+    "file": "scripts/check_lockfiles.py",
+    "line": 228,
+    "assessment": "Comment describes lifecycle-script execution risk; the checker reads rather than executes those scripts; no exclusion applied.",
+    "waiver": "NOT GRANTED; future review/promotion stage only"
+  }
+]

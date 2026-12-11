@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "skill": "seguridad/mias/cyber-neo",
+  "approval": {
+    "status": "approved",
+    "date": "2026-12-10",
+    "authority": "Explicit user message in current chat",
+    "instruction": "Sí, apruebo las excepciones puntuales por archivo y hash de la propuesta. Aplícalas y repite la validación de cyber-neo, sin promover ni desplegar todavía.",
+    "proposal": "docs/cyber-neo-27-update/exception-proposal.md",
+    "limits": "Exact files and hashes only; no promotion or deployment"
+  },
+  "files": [
+    {
+      "path": "references/cicd-security.md",
+      "rules": [
+        "SC2",
+        "TM2"
+      ],
+      "sha256_git_blob": "EB18D7EDABDF77B63E41E465716DC74DC459C2419FEAC356E2AC5F647CC41A43",
+      "reason": "Reviewed defensive examples or read-only credential detection patterns; no instruction to execute an attack."
+    },
+    {
+      "path": "references/controls-27.md",
+      "rules": [
+        "PE3"
+      ],
+      "sha256_git_blob": "F04C92ADF80DF267D762A1DB98C1379C282D11D00A073C57D9BD77A5A496C2F4",
+      "reason": "Reviewed defensive examples or read-only credential detection patterns; no instruction to execute an attack."
+    },
+    {
+      "path": "references/cwe-top-25.md",
+      "rules": [
+        "TM1"
+      ],
+      "sha256_git_blob": "7976054F5DFFFF682E1DD2EED6346F12F5FC6CF00CFD2A7A7657D86E7F1350B3",
+      "reason": "Reviewed defensive examples or read-only credential detection patterns; no instruction to execute an attack."
+    },
+    {
+      "path": "references/iac-docker.md",
+      "rules": [
+        "PE3",
+        "PE4",
+        "RP1",
+        "TM4"
+      ],
+      "sha256_git_blob": "456E6C3C8E52AC4F410987FAD2C858D30EC7EC185A4117BC5239D2B02F31A550",
+      "reason": "Reviewed defensive examples or read-only credential detection patterns; no instruction to execute an attack."
+    },
+    {
+      "path": "references/lang-javascript.md",
+      "rules": [
+        "OH1",
+        "PE3"
+      ],
+      "sha256_git_blob": "E12C8C6D246C1DDF6B05B0A47BF7887AA840956A00CCA81FE840EA6A4BE7F8CA",
+      "reason": "Reviewed defensive examples or read-only credential detection patterns; no instruction to execute an attack."
+    },
+    {
+      "path": "references/lang-python.md",
+      "rules": [
+        "PE3",
+        "YR2"
+      ],
+      "sha256_git_blob": "780110F04FD50C49A1949B7067CA8D78D9C75C9F07B09EABA84355A758B24AD7",
+      "reason": "Reviewed defensive examples or read-only credential detection patterns; no instruction to execute an attack."
+    },
+    {
+      "path": "references/owasp-top-10.md",
+      "rules": [
+        "AR3"
+      ],
+      "sha256_git_blob": "DC61E13A630D4223DBDB0379102B406DBFF1BF31FCC2DEE025F188652B369CDB",
+      "reason": "Reviewed defensive examples or read-only credential detection patterns; no instruction to execute an attack."
+    },
+    {
+      "path": "references/secrets-patterns.md",
+      "rules": [
+        "P3",
+        "PE3"
+      ],
+      "sha256_git_blob": "5D0E38BDD50DE967FA6300244D9621F08632690949C01BEAB2D009E1877D0EA6",
+      "reason": "Reviewed defensive examples or read-only credential detection patterns; no instruction to execute an attack."
+    },
+    {
+      "path": "references/supply-chain.md",
+      "rules": [
+        "PE3"
+      ],
+      "sha256_git_blob": "E546D2C9D2F297C773821EBD24AEDE53582B57ECF5E53DA7F5A80DBB38F83B72",
+      "reason": "Reviewed defensive examples or read-only credential detection patterns; no instruction to execute an attack."
+    },
+    {
+      "path": "references/web-security-patterns.md",
+      "rules": [
+        "PE3",
+        "SSRF1"
+      ],
+      "sha256_git_blob": "DB4014B240FEAE76A8694722297A454AF7C3214D1CCC43AD1347350C959B8F57",
+      "reason": "Reviewed defensive examples or read-only credential detection patterns; no instruction to execute an attack."
+    },
+    {
+      "path": "scripts/scan_secrets.py",
+      "rules": [
+        "PE3"
+      ],
+      "sha256_git_blob": "7E2409020A3BFA5228CAD30E11A0DCAA6EEF4E89BA3609E8708EF384EF06D062",
+      "reason": "Reviewed defensive examples or read-only credential detection patterns; no instruction to execute an attack."
+    }
+  ]
+}
