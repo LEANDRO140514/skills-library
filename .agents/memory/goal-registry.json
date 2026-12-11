@@ -33,10 +33,10 @@
         "C:/Users/algor/Downloads/Guia_Seguridad_27_Puntos_ByBrayan.pdf"
       ],
       "updatedAt": "2026-12-10",
-      "evidence": "User-approved exception-only phase completed:11/11 hashes;9 mechanism tests pass;12 skill regressions pass,3 skipped; pinned gate REVIEW45/0critical/5alerts; no promotion/deployment/registry update.",
-      "current_phase": "Apply approved exact-file/hash exceptions and repeat validation only; no promotion/deployment",
+      "evidence": "User-approved five-alert waiver registered in candidate row review45; local content commit839e34e; official index/lint/resolver pass;21 tests pass,3 skipped; no remote writes,promotion or deployment.",
+      "current_phase": "Register user-approved finite waiver and verify local promotion readiness; no promotion/deployment",
       "current_phase_status": "completed",
-      "pending_outside_scope": "Acceptance/waiver decision and separately authorized future promotion/deployment; no authority inferred.",
+      "pending_outside_scope": "Explicit authorization for PR publication,remote CI and promotion/merge;deployment separately.",
       "contextual_review_phase": {
         "status": "completed",
         "date": "2026-12-10",
@@ -45,11 +45,14 @@
         "verification": "2 targeted tests pass;28 input hashes unchanged; mandatory report remains REVIEW45"
       },
       "waiver_registration_phase": {
-        "status": "active",
+        "status": "completed",
         "date": "2026-12-10",
         "scope": "Register approved waiver and verify readiness in candidate branch only; local commits for canonical hash verification; no promotion/deployment",
         "approval": "Sí, apruebo el waiver de las 5 alertas como falsos positivos. Regístralo para cyber-neo y verifica que quede lista para promoción, sin promover ni desplegar todavía.",
-        "pending": "Official local gate,lint,index integrity against committed candidate"
+        "pending": "No remaining work in authorized phase;promotion/hosted CI/deployment not authorized",
+        "result": "Candidate review45 with approved five-alert waiver;official index check passes against local commit;21 tests pass,3 skipped",
+        "validated_content_commit": "839e34e6d308db858374ee2c905f6e19c4dd103f",
+        "gate": "READY_FOR_PROMOTION"
       }
     }
   ]

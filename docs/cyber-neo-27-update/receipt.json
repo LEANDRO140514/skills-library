@@ -3,8 +3,8 @@
   "version": "0.2.0",
   "branch": "feat/cyber-neo-27-controls",
   "base_commit": "edddfe934ca317a05340a6483ec38782f5590380",
-  "stage": "candidate_only",
-  "security_gate": "REVIEW",
+  "stage": "ready_for_promotion_candidate_only",
+  "security_gate": "REVIEW_WITH_USER_APPROVED_WAIVER",
   "scanner": "SkillSpector v2.9.6 --no-llm",
   "scanner_git_revision": "29b0dc8c39424e8e31ca055fa027adf8ba8f9650",
   "score": 45,
@@ -322,10 +322,10 @@
     "baseline_passed": 8,
     "total_each": 15
   },
-  "promotion": "NOT PERFORMED; explicitly not authorized",
-  "registry": "Candidate row updated:review45 with user-approved finite waiver; canonical checkout untouched",
+  "promotion": "NOT PERFORMED",
+  "registry": "Candidate row registered and official index check passed;canonical checkout unchanged",
   "deployment": "NOT PERFORMED",
-  "commit_push_merge": "Local candidate commit planned for official blob verification; no push or merge",
+  "commit_push_merge": "Local candidate commit recorded;no push/PR/merge",
   "sha256_git_index_blobs": {
     "seguridad/mias/cyber-neo/evals/evals.json": "F9C645DD683CE0EE352EED2E2968D0391E3E230744FA036C19566218C6D9B493",
     "seguridad/mias/cyber-neo/references/auth-authz-patterns.md": "7DB373CEB6A73B3A579E5270CE4E247BABCCFF41A319CCD82BE023BAE0368A99",
@@ -476,7 +476,7 @@
     "bash_runner_syntax": "passed",
     "registry_format_lint": "passed; registry unchanged"
   },
-  "remaining_review": "Five-alert waiver accepted by user; local promotion readiness checks pending this phase",
+  "remaining_review": "Five-alert waiver approved by user;no unaccepted alert among the five current findings",
   "contextual_review": {
     "status": "completed",
     "false_positives": 5,
@@ -484,8 +484,11 @@
     "report": "docs/cyber-neo-27-update/five-alert-review.md",
     "tooling_fix_separate": "LP1 restricted Bash mapper compatibility",
     "mandatory_gate": "REVIEW45; unchanged",
-    "waiver": "USER APPROVED; finite hash-bound scope"
+    "waiver": "USER APPROVED;registered in candidate _INDEX.csv"
   },
   "waiver": "USER APPROVED 2026-12-10:five contextual false positives",
-  "waiver_record": "docs/cyber-neo-27-update/waiver-approval.json"
+  "waiver_record": "docs/cyber-neo-27-update/waiver-approval.json",
+  "scan_verdict": "review",
+  "validated_content_commit": "839e34e6d308db858374ee2c905f6e19c4dd103f",
+  "readiness": "READY_FOR_PROMOTION locally;hosted CI and merge authorization belong to next phase"
 }

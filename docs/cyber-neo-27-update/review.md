@@ -51,4 +51,8 @@ La revisión solicitada posteriormente clasificó las cinco alertas como falsos 
 
 El resultado automático sigue siendo REVIEW45. No se otorgó waiver ni se añadieron exclusiones; no hubo promoción o despliegue. El texto anterior conserva el resultado de la fase de validación de excepciones. La revisión contextual ahora está completa; falta decidir su aceptación/waiver en una fase posterior.
 
-READY_FOR_WAIVER_DECISION
+## Actualización: waiver aprobado y preparación verificada
+
+El usuario aprobó el waiver de las cinco alertas. Ya está registrado en la fila candidata de _INDEX.csv como review45. El hash canónico y el waiver pasaron el verificador oficial contra un commit local. Detalle vigente en `promotion-readiness.md`, `waiver-approval.md` y sus recibos JSON. No se promovió ni desplegó;el CI alojado y la autorización de publicación/merge siguen para la siguiente fase.
+
+READY_FOR_PROMOTION
