@@ -1,0 +1,56 @@
+{
+  "goals": [
+    {
+      "id": "cyber-neo-27-controls-20261210",
+      "status": "completed",
+      "date": "2026-12-10",
+      "scope": [
+        "seguridad/mias/cyber-neo/**",
+        "_INDEX.csv",
+        "memory/skills-used.md",
+        ".agents/memory/goal-registry.json",
+        "docs/cyber-neo-27-update/**",
+        "scripts/prepare-skill-scan.py",
+        "scripts/scan-skills.sh",
+        ".github/workflows/skill-gate.yml",
+        "tests/test_prepare_skill_scan.py",
+        "docs/scan-exceptions/cyber-neo.json",
+        "README.md"
+      ],
+      "acceptance": "cyber-neo retains its identity and five analysis tracks, reconciles all 27 controls with stronger evidence/tests, and has reproducible local validation with the pinned scanner and honest promotion/deployment status.",
+      "verification": [
+        "quick_validate.py",
+        "unittest discovery for cyber-neo/tests",
+        "offline evaluation against original skill",
+        "SkillSpector v2.9.6 --no-llm through scripts/scan-skills.sh",
+        "scripts/lint-index.sh",
+        "scripts/index-check.sh seguridad/mias/cyber-neo",
+        "git diff --check and scoped diff review"
+      ],
+      "commit_expectation": "Prepare reviewable branch and local validation; no push, merge or deployment without the required separate authority.",
+      "protected_sources": [
+        "C:/skills-library",
+        "C:/Users/algor/Downloads/Guia_Seguridad_27_Puntos_ByBrayan.pdf"
+      ],
+      "updatedAt": "2026-12-10",
+      "evidence": "User-approved exception-only phase completed:11/11 hashes;9 mechanism tests pass;12 skill regressions pass,3 skipped; pinned gate REVIEW45/0critical/5alerts; no promotion/deployment/registry update.",
+      "current_phase": "Apply approved exact-file/hash exceptions and repeat validation only; no promotion/deployment",
+      "current_phase_status": "completed",
+      "pending_outside_scope": "Acceptance/waiver decision and separately authorized future promotion/deployment; no authority inferred.",
+      "contextual_review_phase": {
+        "status": "completed",
+        "date": "2026-12-10",
+        "scope": "Review and document five alerts only; no code correction, waiver, promotion or deployment",
+        "result": "5 contextual false positives;0 required Cyber Neo security fixes; separate LP1 parser compatibility defect",
+        "verification": "2 targeted tests pass;28 input hashes unchanged; mandatory report remains REVIEW45"
+      },
+      "waiver_registration_phase": {
+        "status": "active",
+        "date": "2026-12-10",
+        "scope": "Register approved waiver and verify readiness in candidate branch only; local commits for canonical hash verification; no promotion/deployment",
+        "approval": "Sí, apruebo el waiver de las 5 alertas como falsos positivos. Regístralo para cyber-neo y verifica que quede lista para promoción, sin promover ni desplegar todavía.",
+        "pending": "Official local gate,lint,index integrity against committed candidate"
+      }
+    }
+  ]
+}

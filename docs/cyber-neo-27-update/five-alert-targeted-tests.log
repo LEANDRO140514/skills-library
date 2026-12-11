@@ -1,0 +1,7 @@
+test_cli_is_read_only_and_never_emits_secret (test_scan_secrets.SecretScannerTests.test_cli_is_read_only_and_never_emits_secret) ... ok
+test_staged_only_fails_closed_instead_of_claiming_clean_index (test_scan_secrets.SecretScannerTests.test_staged_only_fails_closed_instead_of_claiming_clean_index) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.255s
+
+OK

@@ -13,6 +13,23 @@ import os
 import sys
 from pathlib import Path
 
+
+def linked_configuration_gap(path: Path, target_dir: Path) -> list:
+    """Keep configuration reads inside the explicitly selected audit root."""
+    if path.is_symlink() or not path.resolve().is_relative_to(target_dir.resolve()):
+        return [{"type": "Unverified linked configuration", "severity": "info",
+                 "file": str(path), "line": 0,
+                 "description": "Configuration was not read: link or resolved path is outside audit scope",
+                 "evidence": "Linked configuration skipped"}]
+    return []
+
+
+def unreadable_configuration(path: Path) -> dict:
+    return {"type": "Unverified configuration", "severity": "info",
+            "status": "NOT VERIFIED", "file": str(path), "line": 0,
+            "description": "Configuration could not be read or parsed; no clean result is established",
+            "evidence": "Read/parse failed; contents and exception text omitted"}
+
 # ─── Package Manager Definitions ────────────────────────────────────────────
 
 def _detect_js_package_manager(target_dir: Path) -> dict:
@@ -133,6 +150,9 @@ def check_gitignore_for_lockfiles(target_dir: Path, lockfile_names: list) -> lis
     findings = []
     gitignore = target_dir / ".gitignore"
 
+    if gap := linked_configuration_gap(gitignore, target_dir):
+        return gap
+
     if not gitignore.exists():
         return findings
 
@@ -154,12 +174,12 @@ def check_gitignore_for_lockfiles(target_dir: Path, lockfile_names: list) -> lis
                             f"{lockfile} is in .gitignore — lock files should be committed "
                             f"to ensure reproducible builds and prevent supply chain attacks"
                         ),
-                        "evidence": f".gitignore contains: {line}",
+                        "evidence": f".gitignore has a rule matching {lockfile}; rule text omitted",
                         "cwe": "CWE-829",
                         "owasp": "A03:2025",
                     })
     except OSError:
-        pass
+        findings.append(unreadable_configuration(gitignore))
 
     return findings
 
@@ -168,6 +188,9 @@ def check_npm_package_json(target_dir: Path) -> list:
     """Check package.json for security-relevant issues."""
     findings = []
     pkg_path = target_dir / "package.json"
+
+    if gap := linked_configuration_gap(pkg_path, target_dir):
+        return gap
 
     if not pkg_path.exists():
         return findings
@@ -197,7 +220,7 @@ def check_npm_package_json(target_dir: Path) -> list:
                         f"Found {len(floating)} unpinned dependency version(s) in {dep_type}. "
                         f"Unpinned versions can introduce unexpected changes or malicious packages."
                     ),
-                    "evidence": ", ".join(floating[:5]) + ("..." if len(floating) > 5 else ""),
+                    "evidence": f"{len(floating)} floating declaration(s); inspect manifest locally",
                     "cwe": "CWE-829",
                     "owasp": "A03:2025",
                 })
@@ -216,13 +239,14 @@ def check_npm_package_json(target_dir: Path) -> list:
                         f"'{hook}' script found — lifecycle scripts execute automatically "
                         f"and are a common supply chain attack vector"
                     ),
-                    "evidence": f"{hook}: {scripts[hook][:100]}",
+                    # Hook bodies can contain credentials; report location, not content.
+                    "evidence": f"{hook}: [REDACTED: lifecycle hook body]",
                     "cwe": "CWE-829",
                     "owasp": "A03:2025",
                 })
 
     except (json.JSONDecodeError, OSError):
-        pass
+        findings.append(unreadable_configuration(pkg_path))
 
     return findings
 
@@ -234,6 +258,9 @@ def check_pip_requirements(target_dir: Path) -> list:
     for req_file in ["requirements.txt", "requirements-dev.txt",
                      "requirements/base.txt", "requirements/production.txt"]:
         req_path = target_dir / req_file
+        if gap := linked_configuration_gap(req_path, target_dir):
+            findings.extend(gap)
+            continue
         if not req_path.exists():
             continue
 
@@ -259,12 +286,12 @@ def check_pip_requirements(target_dir: Path) -> list:
                         f"Found {len(unpinned)} dependency/ies with >= but no upper bound. "
                         f"Pin exact versions with == for reproducible builds."
                     ),
-                    "evidence": ", ".join(unpinned[:5]) + ("..." if len(unpinned) > 5 else ""),
+                    "evidence": f"{len(unpinned)} unbounded declaration(s); inspect requirements locally",
                     "cwe": "CWE-829",
                     "owasp": "A03:2025",
                 })
         except OSError:
-            pass
+            findings.append(unreadable_configuration(req_path))
 
     return findings
 
@@ -282,6 +309,9 @@ def scan(target_dir: Path) -> dict:
 
     for pm in managers_to_check:
         manifest_path = target_dir / pm["manifest"]
+        if gap := linked_configuration_gap(manifest_path, target_dir):
+            findings.extend(gap)
+            continue
         if not manifest_path.exists():
             continue
 
@@ -293,6 +323,9 @@ def scan(target_dir: Path) -> dict:
         found_lockfile = None
 
         for lockfile in pm["lockfiles"]:
+            if gap := linked_configuration_gap(target_dir / lockfile, target_dir):
+                findings.extend(gap)
+                continue
             if (target_dir / lockfile).exists():
                 has_lockfile = True
                 found_lockfile = lockfile

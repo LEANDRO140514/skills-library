@@ -1,0 +1,354 @@
+{
+  "date": "2026-12-10",
+  "version": "0.2.0",
+  "branch": "feat/cyber-neo-27-controls",
+  "base_commit": "edddfe934ca317a05340a6483ec38782f5590380",
+  "stage": "candidate_only",
+  "security_gate": "DENY",
+  "scanner": "SkillSpector v2.9.6 --no-llm",
+  "scanner_git_revision": "29b0dc8c39424e8e31ca055fa027adf8ba8f9650",
+  "score": 100,
+  "critical_findings": 0,
+  "issues": 62,
+  "scan_completeness": {
+    "total_components": 23,
+    "scanned_components": 22,
+    "coverage_percent": 95.7,
+    "is_complete": false,
+    "execution_successful": true,
+    "fully_inspected_files": 22,
+    "partially_inspected_files": 1,
+    "entirely_uninspected_files": 0,
+    "ledger_exceptions": [
+      {
+        "outcome": "skipped",
+        "phase": "static",
+        "reason_code": "eval_dataset",
+        "message": "Evaluation dataset prose is excluded from static pattern analysis.",
+        "path": "evals/evals.json",
+        "start_line": null,
+        "end_line": null,
+        "fatal": false,
+        "analyzers": [
+          "static_patterns_agent_snooping",
+          "static_patterns_anti_refusal",
+          "static_patterns_data_exfiltration",
+          "static_patterns_deserialization",
+          "static_patterns_excessive_agency",
+          "static_patterns_harmful_content",
+          "static_patterns_memory_poisoning",
+          "static_patterns_output_handling",
+          "static_patterns_privilege_escalation",
+          "static_patterns_prompt_injection",
+          "static_patterns_rogue_agent",
+          "static_patterns_ssrf",
+          "static_patterns_supply_chain",
+          "static_patterns_system_prompt_leakage",
+          "static_patterns_tool_misuse"
+        ]
+      }
+    ],
+    "scope_exclusions": [],
+    "analyzer_statuses": [
+      {
+        "analyzer_id": "behavioral_ast",
+        "status": "completed",
+        "planned_work": 4,
+        "completed": 4,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "behavioral_taint_tracking",
+        "status": "completed",
+        "planned_work": 4,
+        "completed": 4,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "mcp_least_privilege",
+        "status": "completed",
+        "planned_work": 1,
+        "completed": 1,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "mcp_rug_pull",
+        "status": "completed",
+        "planned_work": 1,
+        "completed": 1,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "mcp_tool_poisoning",
+        "status": "completed",
+        "planned_work": 1,
+        "completed": 1,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "meta_analyzer",
+        "status": "disabled",
+        "planned_work": 0,
+        "completed": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0,
+        "reason_code": "disabled_by_configuration",
+        "message": "Analyzer was disabled by the requested configuration."
+      },
+      {
+        "analyzer_id": "semantic_developer_intent",
+        "status": "disabled",
+        "planned_work": 0,
+        "completed": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0,
+        "reason_code": "disabled_by_configuration",
+        "message": "Analyzer was disabled by the requested configuration."
+      },
+      {
+        "analyzer_id": "semantic_quality_policy",
+        "status": "disabled",
+        "planned_work": 0,
+        "completed": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0,
+        "reason_code": "disabled_by_configuration",
+        "message": "Analyzer was disabled by the requested configuration."
+      },
+      {
+        "analyzer_id": "semantic_security_discovery",
+        "status": "disabled",
+        "planned_work": 0,
+        "completed": 0,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0,
+        "reason_code": "disabled_by_configuration",
+        "message": "Analyzer was disabled by the requested configuration."
+      },
+      {
+        "analyzer_id": "static_patterns_agent_snooping",
+        "status": "degraded",
+        "planned_work": 23,
+        "completed": 22,
+        "skipped": 1,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_anti_refusal",
+        "status": "degraded",
+        "planned_work": 23,
+        "completed": 22,
+        "skipped": 1,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_data_exfiltration",
+        "status": "degraded",
+        "planned_work": 23,
+        "completed": 22,
+        "skipped": 1,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_deserialization",
+        "status": "degraded",
+        "planned_work": 23,
+        "completed": 22,
+        "skipped": 1,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_excessive_agency",
+        "status": "degraded",
+        "planned_work": 23,
+        "completed": 22,
+        "skipped": 1,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_harmful_content",
+        "status": "degraded",
+        "planned_work": 23,
+        "completed": 22,
+        "skipped": 1,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_memory_poisoning",
+        "status": "degraded",
+        "planned_work": 23,
+        "completed": 22,
+        "skipped": 1,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_output_handling",
+        "status": "degraded",
+        "planned_work": 23,
+        "completed": 22,
+        "skipped": 1,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_privilege_escalation",
+        "status": "degraded",
+        "planned_work": 23,
+        "completed": 22,
+        "skipped": 1,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_prompt_injection",
+        "status": "degraded",
+        "planned_work": 23,
+        "completed": 22,
+        "skipped": 1,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_rogue_agent",
+        "status": "degraded",
+        "planned_work": 23,
+        "completed": 22,
+        "skipped": 1,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_ssrf",
+        "status": "degraded",
+        "planned_work": 23,
+        "completed": 22,
+        "skipped": 1,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_supply_chain",
+        "status": "degraded",
+        "planned_work": 23,
+        "completed": 22,
+        "skipped": 1,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_system_prompt_leakage",
+        "status": "degraded",
+        "planned_work": 23,
+        "completed": 22,
+        "skipped": 1,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_patterns_tool_misuse",
+        "status": "degraded",
+        "planned_work": 23,
+        "completed": 22,
+        "skipped": 1,
+        "failed": 0,
+        "unaccounted": 0
+      },
+      {
+        "analyzer_id": "static_yara",
+        "status": "completed",
+        "planned_work": 23,
+        "completed": 23,
+        "skipped": 0,
+        "failed": 0,
+        "unaccounted": 0
+      }
+    ],
+    "limitations": [
+      "Analyzer was disabled by the requested configuration.",
+      "Analyzer was disabled by the requested configuration.",
+      "Analyzer was disabled by the requested configuration.",
+      "Analyzer static_patterns_agent_snooping status: degraded.",
+      "Analyzer static_patterns_anti_refusal status: degraded.",
+      "Analyzer static_patterns_data_exfiltration status: degraded.",
+      "Analyzer static_patterns_deserialization status: degraded.",
+      "Analyzer static_patterns_excessive_agency status: degraded.",
+      "Analyzer static_patterns_harmful_content status: degraded.",
+      "Analyzer static_patterns_memory_poisoning status: degraded.",
+      "Analyzer static_patterns_output_handling status: degraded.",
+      "Analyzer static_patterns_privilege_escalation status: degraded.",
+      "Analyzer static_patterns_prompt_injection status: degraded.",
+      "Analyzer static_patterns_rogue_agent status: degraded.",
+      "Analyzer static_patterns_ssrf status: degraded.",
+      "Analyzer static_patterns_supply_chain status: degraded.",
+      "Analyzer static_patterns_system_prompt_leakage status: degraded.",
+      "Analyzer static_patterns_tool_misuse status: degraded.",
+      "Analyzer was disabled by the requested configuration."
+    ],
+    "findings_before_filtering": 78,
+    "findings_after_filtering": 62
+  },
+  "baseline_score": 100,
+  "baseline_issues": 71,
+  "unit_tests": {
+    "total": 15,
+    "passed": 12,
+    "skipped": 3,
+    "failed": 0,
+    "skip_reason": "Windows does not permit symlink creation in this session"
+  },
+  "evaluation_assertions": {
+    "candidate_passed": 14,
+    "baseline_passed": 8,
+    "total_each": 15
+  },
+  "promotion": "NOT REACHED; prerequisite security gate failed",
+  "registry": "UNCHANGED; no allow/waiver written",
+  "deployment": "NOT PERFORMED",
+  "commit_push_merge": "NOT PERFORMED",
+  "sha256_git_index_blobs": {
+    "seguridad/mias/cyber-neo/evals/evals.json": "F9C645DD683CE0EE352EED2E2968D0391E3E230744FA036C19566218C6D9B493",
+    "seguridad/mias/cyber-neo/references/auth-authz-patterns.md": "7DB373CEB6A73B3A579E5270CE4E247BABCCFF41A319CCD82BE023BAE0368A99",
+    "seguridad/mias/cyber-neo/references/cicd-security.md": "EB18D7EDABDF77B63E41E465716DC74DC459C2419FEAC356E2AC5F647CC41A43",
+    "seguridad/mias/cyber-neo/references/controls-27.md": "F04C92ADF80DF267D762A1DB98C1379C282D11D00A073C57D9BD77A5A496C2F4",
+    "seguridad/mias/cyber-neo/references/crypto-patterns.md": "C996FB346D4A5FC958CB3C76C5C1DF0D39CC9D50342E5F9A671569C77C852F7D",
+    "seguridad/mias/cyber-neo/references/cwe-top-25.md": "7976054F5DFFFF682E1DD2EED6346F12F5FC6CF00CFD2A7A7657D86E7F1350B3",
+    "seguridad/mias/cyber-neo/references/error-handling-patterns.md": "78E69ACD4B416683E74C633E5AAEE2A38F8B740C1B5FBE2337308BDBD37D39AC",
+    "seguridad/mias/cyber-neo/references/iac-docker.md": "456E6C3C8E52AC4F410987FAD2C858D30EC7EC185A4117BC5239D2B02F31A550",
+    "seguridad/mias/cyber-neo/references/lang-javascript.md": "E12C8C6D246C1DDF6B05B0A47BF7887AA840956A00CCA81FE840EA6A4BE7F8CA",
+    "seguridad/mias/cyber-neo/references/lang-python.md": "780110F04FD50C49A1949B7067CA8D78D9C75C9F07B09EABA84355A758B24AD7",
+    "seguridad/mias/cyber-neo/references/logging-patterns.md": "32D0EFBAC7085E77DB7017BE445D31176BF7082BE302ACC6220C88814E88ACA5",
+    "seguridad/mias/cyber-neo/references/owasp-top-10.md": "DC61E13A630D4223DBDB0379102B406DBFF1BF31FCC2DEE025F188652B369CDB",
+    "seguridad/mias/cyber-neo/references/report-template.md": "7CC2A5A4B47CDA8783CEB76E02EADC7EDEE39C581551B79172D6AF0F7532FE58",
+    "seguridad/mias/cyber-neo/references/secrets-patterns.md": "5D0E38BDD50DE967FA6300244D9621F08632690949C01BEAB2D009E1877D0EA6",
+    "seguridad/mias/cyber-neo/references/sources.md": "D32F4740AB7206E3B066E19681BF2062F32B1A8F3ED29A3B6856BCD82DD9210C",
+    "seguridad/mias/cyber-neo/references/supply-chain.md": "E546D2C9D2F297C773821EBD24AEDE53582B57ECF5E53DA7F5A80DBB38F83B72",
+    "seguridad/mias/cyber-neo/references/verification-protocol.md": "8834CBFEBE8E65C24E7C4D77939301992EC3608B41AABC03EA145E053DF48974",
+    "seguridad/mias/cyber-neo/references/web-security-patterns.md": "DB4014B240FEAE76A8694722297A454AF7C3214D1CCC43AD1347350C959B8F57",
+    "seguridad/mias/cyber-neo/scripts/check_lockfiles.py": "F863F12350988AC3EE3D272E226AEADFD8205AD59DD7C3BDC6DDBC6293A58EC6",
+    "seguridad/mias/cyber-neo/scripts/scan_secrets.py": "7E2409020A3BFA5228CAD30E11A0DCAA6EEF4E89BA3609E8708EF384EF06D062",
+    "seguridad/mias/cyber-neo/SKILL.md": "A25B6E88E70AFCA2D068F89559FA1FCE1721700D2AA8C13B6052BD3CC5BBFEA5",
+    "seguridad/mias/cyber-neo/tests/test_check_lockfiles.py": "0CC6C92F2A851A96175F784C05CC18085E15BF3501CC0659E963CA4BC06C5723",
+    "seguridad/mias/cyber-neo/tests/test_scan_secrets.py": "E7F8169918FB13FBD3975AFBD77F363B8712B3EBF9D5623B0CF833F6C59AFD38"
+  }
+}

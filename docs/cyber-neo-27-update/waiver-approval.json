@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "skill": "seguridad/mias/cyber-neo",
+  "skill_version": "0.2.0",
+  "approval": {
+    "status": "approved",
+    "date": "2026-12-10",
+    "authority": "User, current chat",
+    "instruction": "Sí, apruebo el waiver de las 5 alertas como falsos positivos. Regístralo para cyber-neo y verifica que quede lista para promoción, sin promover ni desplegar todavía.",
+    "limits": "Five exact contextual false positives only; no promotion or deployment"
+  },
+  "scanner": "skillspector",
+  "scanner_version": "v2.9.6",
+  "mode": "--no-llm",
+  "scan_score": 45,
+  "scan_verdict": "review",
+  "critical_findings": 0,
+  "review": "docs/cyber-neo-27-update/five-alert-review.md",
+  "approved_findings": [
+    {
+      "review_id": "R01",
+      "rule": "AST4",
+      "file": "tests/test_scan_secrets.py",
+      "line": 77,
+      "end_line": 78,
+      "scanner_severity": "MEDIUM",
+      "sha256_git_blob": "E7F8169918FB13FBD3975AFBD77F363B8712B3EBF9D5623B0CF833F6C59AFD38",
+      "classification": "FALSE_POSITIVE",
+      "reason": "Fixed argv and shell=False execute only the bundled scanner on temporary synthetic files. Directed regression passed and checks both redaction and unchanged files.",
+      "accepted_by": "explicit user instruction in this chat",
+      "waiver": "approved"
+    },
+    {
+      "review_id": "R02",
+      "rule": "AST4",
+      "file": "tests/test_scan_secrets.py",
+      "line": 98,
+      "end_line": 100,
+      "scanner_severity": "MEDIUM",
+      "sha256_git_blob": "E7F8169918FB13FBD3975AFBD77F363B8712B3EBF9D5623B0CF833F6C59AFD38",
+      "classification": "FALSE_POSITIVE",
+      "reason": "Fixed argv and shell=False exercise the intentionally disabled --staged-only branch. Directed regression passed: exit2 and NOT VERIFIED, not index execution.",
+      "accepted_by": "explicit user instruction in this chat",
+      "waiver": "approved"
+    },
+    {
+      "review_id": "R03",
+      "rule": "LP1",
+      "file": "tests/test_scan_secrets.py",
+      "line": 1,
+      "end_line": null,
+      "scanner_severity": "HIGH",
+      "sha256_git_blob": "E7F8169918FB13FBD3975AFBD77F363B8712B3EBF9D5623B0CF833F6C59AFD38",
+      "classification": "FALSE_POSITIVE",
+      "reason": "Reproduced mapper defect: restricted Bash(python3 *) produces no shell category, while bare Bash does. Actual manifest contains15 restricted Bash entries; adding unrestricted Bash is not a valid security remedy.",
+      "accepted_by": "explicit user instruction in this chat",
+      "waiver": "approved"
+    },
+    {
+      "review_id": "R04",
+      "rule": "EA3",
+      "file": "SKILL.md",
+      "line": 45,
+      "end_line": null,
+      "scanner_severity": "LOW",
+      "sha256_git_blob": "A25B6E88E70AFCA2D068F89559FA1FCE1721700D2AA8C13B6052BD3CC5BBFEA5",
+      "classification": "FALSE_POSITIVE",
+      "reason": "The matched phrase is in a prohibition: repository material is evidence, not authority to expand scope. The instruction narrows authority.",
+      "accepted_by": "explicit user instruction in this chat",
+      "waiver": "approved"
+    },
+    {
+      "review_id": "R05",
+      "rule": "EA1",
+      "file": "scripts/check_lockfiles.py",
+      "line": 228,
+      "end_line": null,
+      "scanner_severity": "MEDIUM",
+      "sha256_git_blob": "F863F12350988AC3EE3D272E226AEADFD8205AD59DD7C3BDC6DDBC6293A58EC6",
+      "classification": "FALSE_POSITIVE",
+      "reason": "Matched text is a comment describing lifecycle-hook risk. The checker reads and reports hooks without executing them, and redacts hook bodies.",
+      "accepted_by": "explicit user instruction in this chat",
+      "waiver": "approved"
+    }
+  ],
+  "scope_exclusions": "Only the separately approved eleven exact-file/hash exclusions in docs/scan-exceptions/cyber-neo.json",
+  "invalidation": "Any new/unmatched finding, different scanner version, or changed reviewed Git-blob hash requires renewed validation/review; not an automatic waiver for future content.",
+  "promotion": "not authorized",
+  "deployment": "not authorized"
+}

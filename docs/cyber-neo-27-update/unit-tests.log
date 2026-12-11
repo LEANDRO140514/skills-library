@@ -1,0 +1,20 @@
+test_configuration_link_outside_target_is_reported_not_read (test_check_lockfiles.LockEvidenceTests.test_configuration_link_outside_target_is_reported_not_read) ... skipped 'Host does not permit symlink creation'
+test_ignore_comments_and_version_values_are_not_echoed (test_check_lockfiles.LockEvidenceTests.test_ignore_comments_and_version_values_are_not_echoed) ... ok
+test_invalid_manifest_is_unverified_not_clean (test_check_lockfiles.LockEvidenceTests.test_invalid_manifest_is_unverified_not_clean) ... ok
+test_lifecycle_body_is_redacted_without_running_it (test_check_lockfiles.LockEvidenceTests.test_lifecycle_body_is_redacted_without_running_it) ... ok
+test_cli_is_read_only_and_never_emits_secret (test_scan_secrets.SecretScannerTests.test_cli_is_read_only_and_never_emits_secret) ... ok
+test_comment_or_public_key_cannot_hide_adjacent_private_key (test_scan_secrets.SecretScannerTests.test_comment_or_public_key_cannot_hide_adjacent_private_key) ... ok
+test_external_file_symlink_is_not_read (test_scan_secrets.SecretScannerTests.test_external_file_symlink_is_not_read) ... skipped 'Host does not permit symlink creation'
+test_gitignore_link_is_not_opened (test_scan_secrets.SecretScannerTests.test_gitignore_link_is_not_opened) ... skipped 'Host does not permit symlink creation'
+test_hidden_configuration_is_scanned_but_git_objects_are_not (test_scan_secrets.SecretScannerTests.test_hidden_configuration_is_scanned_but_git_objects_are_not) ... ok
+test_json_redacts_entire_line_including_adjacent_secret (test_scan_secrets.SecretScannerTests.test_json_redacts_entire_line_including_adjacent_secret) ... ok
+test_known_public_keys_and_exact_placeholders_are_not_secrets (test_scan_secrets.SecretScannerTests.test_known_public_keys_and_exact_placeholders_are_not_secrets) ... ok
+test_read_failure_is_unverified_not_clean (test_scan_secrets.SecretScannerTests.test_read_failure_is_unverified_not_clean) ... ok
+test_sandbox_private_key_is_detected (test_scan_secrets.SecretScannerTests.test_sandbox_private_key_is_detected) ... ok
+test_staged_only_fails_closed_instead_of_claiming_clean_index (test_scan_secrets.SecretScannerTests.test_staged_only_fails_closed_instead_of_claiming_clean_index) ... ok
+test_test_directory_does_not_lower_credential_severity (test_scan_secrets.SecretScannerTests.test_test_directory_does_not_lower_credential_severity) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.264s
+
+OK (skipped=3)

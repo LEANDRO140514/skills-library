@@ -11,6 +11,11 @@ on:
     paths:
       - '**/SKILL.md'
       - '**/scripts/**'
+      - '.github/workflows/skill-gate.yml'
+      - 'scripts/prepare-skill-scan.py'
+      - 'scripts/scan-skills.sh'
+      - 'docs/scan-exceptions/cyber-neo.json'
+      - 'tests/test_prepare_skill_scan.py'
 
 permissions:
   contents: read
@@ -67,6 +72,15 @@ jobs:
             SKILL_LIST+=("$root")
           done <<< "$CHANGED"
 
+          # Exception infrastructure changes must revalidate their affected skill.
+          if grep -Eq '^(scripts/(prepare-skill-scan.py|scan-skills.sh)|docs/scan-exceptions/cyber-neo.json|tests/test_prepare_skill_scan.py|.github/workflows/skill-gate.yml)$' <<< "$CHANGED"; then
+            root="seguridad/mias/cyber-neo"
+            if [[ ! "${SEEN[$root]+_}" ]]; then
+              SEEN[$root]=1
+              SKILL_LIST+=("$root")
+            fi
+          fi
+
           if [ ${#SKILL_LIST[@]} -eq 0 ]; then
             echo "has-skills=false" >> "$GITHUB_OUTPUT"
             echo "skills=[]"        >> "$GITHUB_OUTPUT"
@@ -104,7 +118,16 @@ jobs:
         env:
           SKILL_DIR: ${{ matrix.skill }}
         run: |
+          set -euo pipefail
           SCAN_TARGET="${SKILL_DIR}"
+
+          if [[ "${SKILL_DIR}" == "seguridad/mias/cyber-neo" ]]; then
+            python3 -B -m unittest discover -s tests -p test_prepare_skill_scan.py -v
+            SCAN_TARGET=$(python3 scripts/prepare-skill-scan.py "${SKILL_DIR}" \
+              --output-root "${RUNNER_TEMP}/approved-skill-scans" \
+              --receipt "${RUNNER_TEMP}/cyber-neo-approved-scope.json")
+            echo "::notice file=docs/scan-exceptions/cyber-neo.json::11 user-approved exact-file exclusions; every approved hash verified. Thresholds and scanner pin unchanged."
+          fi
 
           # agentes-meta/mias/skill-scanner: references/ and scripts/scan_skill.py contain
           # upstream getsentry detection code and documentation. They describe and detect
